@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HungChat - Khách hàng</title>
+    <link rel="stylesheet" href="styles/theme.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body data-mode="user">
+    <div class="animated-bg"></div>
+    <div class="mac-window chat-window">
+        <div class="mac-titlebar">
+            <div class="mac-dots">
+                <span class="dot red" onclick="window.location.href='index.html'"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="mac-title">Khách hàng - Trò chuyện</div>
+        </div>
+        <div class="mac-content split-view">
+            <div class="sidebar-glass">
+                <div class="sidebar-header">
+                    <h3>Kênh hỗ trợ</h3>
+                </div>
+                <div class="contact-list">
+                    <div class="contact-card active">
+                        <div class="avatar"><i class="ri-customer-service-2-fill"></i></div>
+                        <div class="info">
+                            <h4>Hỗ trợ viên</h4>
+                            <span class="status online">Đang online</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="avatar" style="background: linear-gradient(135deg, #10b981, #3b82f6);"><i class="ri-shopping-bag-3-fill"></i></div>
+                        <div class="info">
+                            <h4>Phòng kinh doanh</h4>
+                            <span class="status">Tư vấn mua hàng</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="avatar" style="background: linear-gradient(135deg, #64748b, #475569);"><i class="ri-settings-4-fill"></i></div>
+                        <div class="info">
+                            <h4>Hỗ trợ kỹ thuật</h4>
+                            <span class="status">Bảo hành & Sửa chữa</span>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706);"><i class="ri-vip-crown-fill"></i></div>
+                        <div class="info">
+                            <h4>CSKH VIP</h4>
+                            <span class="status">Đặc quyền thẻ Gold</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-main-area">
+                <div class="chat-header">
+                    <div class="header-left">
+                        <h4><i class="ri-hashtag"></i> Hỗ trợ viên</h4>
+                    </div>
+                    <div class="header-right">
+                        <button class="icon-btn danger" id="wipeBtn" title="Xóa chat"><i class="ri-delete-bin-line"></i></button>
+                    </div>
+                </div>
+                <div class="chat-thread" id="chatThreadContainer">
+                    <!-- Javascript sẽ render vào đây -->
+                </div>
+                <div class="chat-input-bar">
+                    <input type="text" id="msgInput" placeholder="Nhập tin nhắn của bạn...">
+                    <button class="send-button" id="sendBtn"><i class="ri-send-plane-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal sửa tin nhắn -->
+    <div class="mac-modal-overlay" id="editModal">
+        <div class="mac-modal-box">
+            <h3>Sửa tin nhắn</h3>
+            <textarea id="editModalInput" rows="3"></textarea>
+            <div class="mac-modal-actions">
+                <button class="btn-modal cancel" id="cancelEditBtn">Hủy</button>
+                <button class="btn-modal confirm-edit" id="confirmEditBtn">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal xóa lịch sử -->
+    <div class="mac-modal-overlay" id="deleteModal">
+        <div class="mac-modal-box">
+            <h3>Xóa lịch sử trò chuyện</h3>
+            <p>Bạn có chắc chắn muốn xóa toàn bộ lịch sử trò chuyện? Hành động này không thể hoàn tác.</p>
+            <div class="mac-modal-actions">
+                <button class="btn-modal cancel" id="cancelDeleteBtn">Hủy</button>
+                <button class="btn-modal confirm-delete" id="confirmDeleteBtn">Xóa sạch</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
